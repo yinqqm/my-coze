@@ -2,6 +2,12 @@
 
 一个基于 **Spring AI Alibaba Graph** 的可视化 AI 工作流编排示例：在浏览器里拖拽节点、连线、配置参数，保存时把工作流 JSON 编译成 `StateGraph` 并落盘，运行时通过 SSE 实时推送节点状态、LLM 流式输出与最终状态。
 
+## 演示视频
+
+<video src="assets/演示视频.mp4" controls width="720"></video>
+
+[▶ 打开 / 下载演示视频（MP4，约 6 MB）](assets/演示视频.mp4)（部分平台不支持内联播放，可点击链接查看）。
+
 ## 功能特性
 
 - 可视化编辑器：添加/拖动节点、拖拽端口连线、选中后按 `Delete` 删除、属性面板配置参数
@@ -168,6 +174,7 @@ SSE 事件的 JSON 结构为 `{"type":"...","nodeId":"...","data":{...}}`：
 ```
 .
 ├── pom.xml
+├── assets/演示视频.mp4              # 演示视频
 ├── data/workflows/                 # 工作流 JSON 落盘目录（自动生成）
 │   └── translation.json            # 内置示例：翻译工作流
 └── src
