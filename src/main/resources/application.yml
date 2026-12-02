@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: simple-ai-alibaba-demo
+  thymeleaf:
+    cache: false
+  ai:
+    openai:
+      #配置你自己的api key
+      api-key: 
+      chat:
+        options:
+          model: qwen3.8-max
+      base-url: https://llm-oxd1mc3hu69vsatv.cn-beijing.maas.aliyuncs.com/compatible-mode/
+server:
+  port: 8873
+workflow:
+  store-dir: data/workflows   # 工作流 JSON 落盘目录

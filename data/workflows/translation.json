@@ -1,0 +1,53 @@
+{
+  "id" : "translation",
+  "name" : "翻译",
+  "nodes" : [ {
+    "id" : "input_1",
+    "type" : "input",
+    "name" : "开始",
+    "config" : {
+      "mappings" : [ {
+        "inputKey" : "question",
+        "variable" : "user_input"
+      } ]
+    },
+    "position" : {
+      "x" : 60,
+      "y" : 79
+    }
+  }, {
+    "id" : "llm_1",
+    "type" : "llm",
+    "name" : "大模型",
+    "config" : {
+      "model" : "qwen-plus",
+      "systemPrompt" : "你是一名专业的翻译专家，请将用户输入的句子翻译成英文。",
+      "userPrompt" : "{{user_input}}",
+      "temperature" : 0.7,
+      "outputVariable" : "result"
+    },
+    "position" : {
+      "x" : 364,
+      "y" : 83
+    }
+  }, {
+    "id" : "alert_1",
+    "type" : "alert",
+    "name" : "弹窗提示",
+    "config" : {
+      "variable" : "result",
+      "message" : ""
+    },
+    "position" : {
+      "x" : 717,
+      "y" : 96
+    }
+  } ],
+  "edges" : [ {
+    "from" : "input_1",
+    "to" : "llm_1"
+  }, {
+    "from" : "llm_1",
+    "to" : "alert_1"
+  } ]
+}
